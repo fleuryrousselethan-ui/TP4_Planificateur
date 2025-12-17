@@ -1,5 +1,7 @@
 #include "contexterobot.h"
 #include <iostream>
+#include <chrono>
+#include <thread>
 
 // Limites autorisées
 static const double XMIN = -1000;
@@ -46,6 +48,14 @@ void ContexteRobot::fermerPince() {
     if (m_pince_ouverte) {
         m_pince_ouverte = false;
     }
+}
+
+void ContexteRobot::attendre(int p_duree){
+    std::this_thread::sleep_for(std::chrono::seconds(p_duree));
+}
+
+void ContexteRobot::rotation(int p_angle){
+    m_angle_robot = p_angle;
 }
 
 // Affichage
