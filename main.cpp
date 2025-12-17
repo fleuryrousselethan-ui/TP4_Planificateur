@@ -4,12 +4,13 @@
 
 #include "contexterobot.h"
 #include "sequenceactions.h"
-#include "actionrobot.h"
 #include "deplacer.h"
-#include "fermerpince.h"
 #include "ouvrirpince.h"
+#include "fermerpince.h"
 #include "allera.h"
 #include "poserobjet.h"
+#include "attendre.h"
+#include "rotation.h"
 using namespace std;
 
 int main() {
@@ -70,6 +71,20 @@ int main() {
             plan.ajouter(new PoserObjet(x, y, z));
             journal.seekp(0, ios::end);
             journal<<commande<<endl;
+        }
+
+        else if (commande == "ATTENDRE_2") {
+                    plan.ajouter(new Attendre(2));
+                    journal.seekp(0, ios::end);
+                    journal<<commande<<endl;
+
+                }
+        else if (commande == "ROTATION") {
+                    int angleRobot;
+                    fichier >> angleRobot;
+                    plan.ajouter(new Rotation(angleRobot));
+                    journal.seekp(0, ios::end);
+                    journal<<commande<<endl;
         }
 
         else {
